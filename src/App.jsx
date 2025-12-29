@@ -38,46 +38,65 @@ import './App.css';
 function App() {
   const nameRef = useRef();
   const emailRef = useRef();
+  const passRef = useRef();
+  const confirmRef = useRef();
+
   const [data, setData] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   function submit(e) {
     e.preventDefault();
 
+    if (passRef.current.value !== confirmRef.current.value) {
+      setError("Passwords do not match");
+      return;
+    }
+
+    setError("");
     setData({
       name: nameRef.current.value,
-      email: emailRef.current.value
+      email: emailRef.current.value,
     });
 
     setSubmitted(true);
 
-    // Clear inputs
+    // clear inputs
     nameRef.current.value = "";
     emailRef.current.value = "";
-
-    // Remove result after 5s (optional)
-    setTimeout(() => setSubmitted(false), 5000);
+    passRef.current.value = "";
+    confirmRef.current.value = "";
   }
 
   return (
     <div className="container">
       <form onSubmit={submit} className="form">
-        <h2 className="gradient-text">Simple Form</h2>
+        <h2 className="gradient-text">Registration Form</h2>
 
-        <input placeholder="Name" ref={nameRef} required />
-        <input placeholder="Email" type="email" ref={emailRef} required />
+        <input placeholder="Full Name" ref={nameRef} required />
+        <input type="email" placeholder="Email Address" ref={emailRef} required />
+        <input type="password" placeholder="Password" ref={passRef} required />
+        <input type="password" placeholder="Confirm Password" ref={confirmRef} required />
 
-        <button type="submit">Submit</button>
+        {error && <p className="error-text">{error}</p>}
 
-        {submitted && data.name && (
+        <button type="submit">Register</button>
+
+        {submitted && (
           <div className="result-box">
             <p><b>Name:</b> {data.name}</p>
             <p><b>Email:</b> {data.email}</p>
+            <p><b>Status:</b> Registered ✅</p>
           </div>
         )}
+
+        <p className="credit">
+          Made by <span>Lujaina Ali</span>
+        </p>
       </form>
     </div>
   );
 }
 
 export default App;
+

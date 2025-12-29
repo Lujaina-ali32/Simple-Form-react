@@ -288,3 +288,132 @@ body::after {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
 }
+/* Error Text */
+.error-text {
+  color: #f87171;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 14px;
+  animation: pop 0.3s ease;
+}
+
+/* Credit Footer */
+.credit {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.credit span {
+  color: #f472b6;
+  font-weight: 600;
+}
+.error-text {
+  color: #f87171;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.credit {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.credit span {
+  color: #f472b6;
+  font-weight: 600;
+}
+.form input {
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border 0.25s ease;
+}
+
+.form input:hover {
+  transform: translateY(-1px);
+}
+.form button {
+  position: relative;
+  overflow: hidden;
+}
+
+.form button:active {
+  transform: scale(0.97);
+}
+.result-box {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.1);
+  border: 1px dashed rgba(255,255,255,0.3);
+  animation: slideFade 0.5s ease;
+  text-align: center;
+  font-weight: 600;
+  color: #fff;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.error-text {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+.credit {
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.form input,
+.form button,
+.result-box,
+.credit {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.form input:nth-child(2) { animation-delay: 0.1s; }
+.form input:nth-child(3) { animation-delay: 0.2s; }
+.form input:nth-child(4) { animation-delay: 0.3s; }
+.form button { animation-delay: 0.4s; }
+.credit { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
